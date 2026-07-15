@@ -22,16 +22,16 @@ export function renderDailyChart(daily: DailyTokens[]): string {
           ? Math.max(1, Math.round((d.total / max) * 100))
           : 0;
       const dateObj = new Date(`${d.date}T00:00:00`);
-      const weekday = dateObj.toLocaleDateString("en-US", { weekday: "short" });
+      const weekday = dateObj.toLocaleDateString("zh-CN", { weekday: "short" });
       const day = String(dateObj.getDate()).padStart(2, "0");
-      const month = dateObj.toLocaleDateString("en-US", { month: "short" });
+      const month = dateObj.toLocaleDateString("zh-CN", { month: "short" });
       const tooltipDate = `${weekday}, ${day} ${month}`;
       const tooltipTokens = fmt(d.total);
       return `
       <div class="chart-col">
         ${d.total > 0 ? `<div class="chart-value">${d.total >= 1000 ? `${Math.round(d.total / 1000)}k` : d.total}</div>` : ""}
         <div class="chart-bar" style="height: ${pct}%"></div>
-        <div class="chart-tooltip">${tooltipDate}<br>${tooltipTokens} tokens</div>
+        <div class="chart-tooltip">${tooltipDate}<br>${tooltipTokens} Token</div>
       </div>`;
     })
     .join("");
@@ -48,7 +48,7 @@ export function renderDailyChart(daily: DailyTokens[]): string {
 
   return `
     <div class="daily-chart">
-      <div class="chart-title">Daily Token Usage (last 60 days)</div>
+      <div class="chart-title">每日 Token 用量(近 60 天)</div>
       <div class="chart-container">
         ${bars}
         <svg class="chart-avg-line" viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -56,8 +56,8 @@ export function renderDailyChart(daily: DailyTokens[]): string {
         </svg>
       </div>
       <div class="chart-legend">
-        <span class="legend-item"><span class="legend-bar"></span>Daily tokens</span>
-        <span class="legend-item"><span class="legend-line"></span>5-day avg</span>
+        <span class="legend-item"><span class="legend-bar"></span>每日 Token</span>
+        <span class="legend-item"><span class="legend-line"></span>5 日均值</span>
       </div>
     </div>`;
 }
@@ -83,9 +83,9 @@ export function renderDailyCostChart(daily: DailyTokens[]): string {
           ? Math.max(1, Math.round((d.total / max) * 100))
           : 0;
       const dateObj = new Date(`${d.date}T00:00:00`);
-      const weekday = dateObj.toLocaleDateString("en-US", { weekday: "short" });
+      const weekday = dateObj.toLocaleDateString("zh-CN", { weekday: "short" });
       const day = String(dateObj.getDate()).padStart(2, "0");
-      const month = dateObj.toLocaleDateString("en-US", { month: "short" });
+      const month = dateObj.toLocaleDateString("zh-CN", { month: "short" });
       const tooltipDate = `${weekday}, ${day} ${month}`;
       return `
       <div class="chart-col">
@@ -108,7 +108,7 @@ export function renderDailyCostChart(daily: DailyTokens[]): string {
 
   return `
     <div class="daily-chart">
-      <div class="chart-title">Daily Cost (last 60 days)</div>
+      <div class="chart-title">每日费用(近 60 天)</div>
       <div class="chart-container">
         ${bars}
         <svg class="chart-avg-line" viewBox="0 0 100 100" preserveAspectRatio="none">
@@ -116,8 +116,8 @@ export function renderDailyCostChart(daily: DailyTokens[]): string {
         </svg>
       </div>
       <div class="chart-legend">
-        <span class="legend-item"><span class="legend-bar"></span>Daily cost</span>
-        <span class="legend-item"><span class="legend-line"></span>5-day avg</span>
+        <span class="legend-item"><span class="legend-bar"></span>每日费用</span>
+        <span class="legend-item"><span class="legend-line"></span>5 日均值</span>
       </div>
     </div>`;
 }

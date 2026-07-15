@@ -10,9 +10,9 @@ export function renderToolUsage(groups: ToolGroupSummary[]): string {
     .map((g) => {
       const label = g.agent
         ? g.agent.charAt(0).toUpperCase() + g.agent.slice(1)
-        : "Unknown";
+        : "未知";
       const modelInfo =
-        [g.provider_id, g.model_id].filter(Boolean).join(" / ") || "unknown";
+        [g.provider_id, g.model_id].filter(Boolean).join(" / ") || "未知";
       const totalCalls = g.tools.reduce(
         (s, t) => s + t.thisMonth + t.lastMonth,
         0,
@@ -24,10 +24,10 @@ export function renderToolUsage(groups: ToolGroupSummary[]): string {
           (t) => `
       <div class="tool-row">
         <span class="tool-name">${esc(t.tool_name)}</span>
-        <span class="stats-pair"><span class="stats-label">Today:</span><span class="stats-value">${fmt(t.today)}</span></span>
-        <span class="stats-pair"><span class="stats-label">This Week:</span><span class="stats-value">${fmt(t.thisWeek)}</span></span>
-        <span class="stats-pair"><span class="stats-label">This Month:</span><span class="stats-value">${fmt(t.thisMonth)}</span></span>
-        <span class="stats-pair"><span class="stats-label">Last Month:</span><span class="stats-value">${fmt(t.lastMonth)}</span></span>
+        <span class="stats-pair"><span class="stats-label">今日:</span><span class="stats-value">${fmt(t.today)}</span></span>
+        <span class="stats-pair"><span class="stats-label">本周:</span><span class="stats-value">${fmt(t.thisWeek)}</span></span>
+        <span class="stats-pair"><span class="stats-label">本月:</span><span class="stats-value">${fmt(t.thisMonth)}</span></span>
+        <span class="stats-pair"><span class="stats-label">上月:</span><span class="stats-value">${fmt(t.lastMonth)}</span></span>
       </div>`,
         )
         .join("");
@@ -37,7 +37,7 @@ export function renderToolUsage(groups: ToolGroupSummary[]): string {
         <summary class="tool-group-header">
           <span class="mode-badge mode-${esc(g.agent ?? "unknown")}">${esc(label)}</span>
           <span class="tool-group-model">${esc(modelInfo)}</span>
-          <span class="tool-group-total">${fmt(totalCalls)} calls</span>
+          <span class="tool-group-total">${fmt(totalCalls)} 次</span>
         </summary>
         <div class="tool-group-body">${toolRows}</div>
       </details>`;
@@ -46,7 +46,7 @@ export function renderToolUsage(groups: ToolGroupSummary[]): string {
 
   return `
     <div class="tool-usage-section">
-      <div class="chart-title">Tool Usage</div>
+      <div class="chart-title">工具用量</div>
       ${groupsHtml}
     </div>`;
 }

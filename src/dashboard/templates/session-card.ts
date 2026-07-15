@@ -68,7 +68,7 @@ export function renderSessionCard(s: SessionStats): string {
       <div class="mode-row">
         <span class="mode-badge mode-${esc(m.agent)}">${esc(label)}</span>
         ${modelInfo}
-        <span class="mode-msgs">${m.message_count} msgs</span>
+        <span class="mode-msgs">${m.message_count} 条</span>
         <span class="tokens-detail">${modeTokens}</span>
         ${costStr}
       </div>`;
@@ -86,11 +86,11 @@ export function renderSessionCard(s: SessionStats): string {
         <span class="session-id">${esc(s.session_id)}</span>
       </div>
       <div class="session-tokens">
-        <span class="token-label">Tokens:</span>
+        <span class="token-label">Token:</span>
         ${sessionTokens}
         ${s.cost > 0 ? `<span class="mode-cost">${fmtCost(s.cost)}</span>` : ""}
       </div>
-      ${agentRows ? `<div class="agents-section"><div class="agents-label">Agents</div>${agentRows}</div>` : ""}
-      ${modeRows ? `<div class="agents-section"><div class="agents-label">Mode</div>${modeRows}</div>` : ""}
+      ${agentRows ? `<div class="agents-section"><div class="agents-label">Agent</div>${agentRows}</div>` : ""}
+      ${modeRows ? `<div class="agents-section"><div class="agents-label">模式</div>${modeRows}</div>` : ""}
     </div>`;
 }

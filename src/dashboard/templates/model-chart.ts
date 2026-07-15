@@ -50,9 +50,9 @@ export function renderDailyModelChart(modelData: DailyModelTokens[]): string {
   const bars = days
     .map((d) => {
       const dateObj = new Date(`${d.date}T00:00:00`);
-      const weekday = dateObj.toLocaleDateString("en-US", { weekday: "short" });
+      const weekday = dateObj.toLocaleDateString("zh-CN", { weekday: "short" });
       const day = String(dateObj.getDate()).padStart(2, "0");
-      const month = dateObj.toLocaleDateString("en-US", { month: "short" });
+      const month = dateObj.toLocaleDateString("zh-CN", { month: "short" });
       const tooltipDate = `${weekday}, ${day} ${month}`;
 
       const segments = models
@@ -92,7 +92,7 @@ export function renderDailyModelChart(modelData: DailyModelTokens[]): string {
 
   return `
     <div class="daily-chart">
-      <div class="chart-title">Daily Token Usage by Model (last 60 days)</div>
+      <div class="chart-title">各模型每日 Token 用量(近 60 天)</div>
       <div class="chart-container">
         ${bars}
       </div>
@@ -140,9 +140,9 @@ export function renderDailyModelCostChart(
   const bars = days
     .map((d) => {
       const dateObj = new Date(`${d.date}T00:00:00`);
-      const weekday = dateObj.toLocaleDateString("en-US", { weekday: "short" });
+      const weekday = dateObj.toLocaleDateString("zh-CN", { weekday: "short" });
       const day = String(dateObj.getDate()).padStart(2, "0");
-      const month = dateObj.toLocaleDateString("en-US", { month: "short" });
+      const month = dateObj.toLocaleDateString("zh-CN", { month: "short" });
       const tooltipDate = `${weekday}, ${day} ${month}`;
 
       const segments = models
@@ -182,7 +182,7 @@ export function renderDailyModelCostChart(
 
   return `
     <div class="daily-chart">
-      <div class="chart-title">Daily Cost by Model (last 60 days)</div>
+      <div class="chart-title">各模型每日费用(近 60 天)</div>
       <div class="chart-container">
         ${bars}
       </div>

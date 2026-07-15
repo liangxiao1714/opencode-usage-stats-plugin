@@ -52,7 +52,7 @@ export function renderSessionsFragment(
 
   const sessionCards =
     sessions.length === 0
-      ? '<div class="empty">No sessions recorded yet.</div>'
+      ? '<div class="empty">暂无会话记录。</div>'
       : sessions.map(renderSessionCard).join("");
 
   const dirOptions = directories
@@ -64,7 +64,7 @@ export function renderSessionsFragment(
   const dirDropdown = `
     <div class="filter-bar">
       <select id="dir-filter">
-        <option value="">All directories</option>
+        <option value="">全部目录</option>
         ${dirOptions}
       </select>
     </div>`;

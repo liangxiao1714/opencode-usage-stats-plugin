@@ -8,18 +8,18 @@ export function renderStatsBar(
 ): string {
   return `
     <div class="stats-bar">
-      <span class="stats-badge"><span class="mode-badge mode-overall">Overall</span></span>
-      <span class="stats-pair"><span class="stats-label">Today:</span><span class="stats-value">${fmtCompact(summary.today)}</span></span>
-      <span class="stats-pair"><span class="stats-label">This Week:</span><span class="stats-value">${fmtCompact(summary.thisWeek)}</span></span>
-      <span class="stats-pair"><span class="stats-label">This Month:</span><span class="stats-value">${fmtCompact(summary.thisMonth)}</span></span>
-      <span class="stats-pair"><span class="stats-label">Last Month:</span><span class="stats-value">${fmtCompact(summary.lastMonth)}</span></span>
+      <span class="stats-badge"><span class="mode-badge mode-overall">总计</span></span>
+      <span class="stats-pair"><span class="stats-label">今日:</span><span class="stats-value">${fmtCompact(summary.today)}</span></span>
+      <span class="stats-pair"><span class="stats-label">本周:</span><span class="stats-value">${fmtCompact(summary.thisWeek)}</span></span>
+      <span class="stats-pair"><span class="stats-label">本月:</span><span class="stats-value">${fmtCompact(summary.thisMonth)}</span></span>
+      <span class="stats-pair"><span class="stats-label">上月:</span><span class="stats-value">${fmtCompact(summary.lastMonth)}</span></span>
     </div>
     <div class="stats-bar">
-      <span class="stats-badge"><span class="mode-badge mode-cost-overall">Overall$</span></span>
-      <span class="stats-pair"><span class="stats-label">Today:</span><span class="stats-value cost-value">${fmtCost(costSummary.today)}</span></span>
-      <span class="stats-pair"><span class="stats-label">This Week:</span><span class="stats-value cost-value">${fmtCost(costSummary.thisWeek)}</span></span>
-      <span class="stats-pair"><span class="stats-label">This Month:</span><span class="stats-value cost-value">${fmtCost(costSummary.thisMonth)}</span></span>
-      <span class="stats-pair"><span class="stats-label">Last Month:</span><span class="stats-value cost-value">${fmtCost(costSummary.lastMonth)}</span></span>
+      <span class="stats-badge"><span class="mode-badge mode-cost-overall">总计$</span></span>
+      <span class="stats-pair"><span class="stats-label">今日:</span><span class="stats-value cost-value">${fmtCost(costSummary.today)}</span></span>
+      <span class="stats-pair"><span class="stats-label">本周:</span><span class="stats-value cost-value">${fmtCost(costSummary.thisWeek)}</span></span>
+      <span class="stats-pair"><span class="stats-label">本月:</span><span class="stats-value cost-value">${fmtCost(costSummary.thisMonth)}</span></span>
+      <span class="stats-pair"><span class="stats-label">上月:</span><span class="stats-value cost-value">${fmtCost(costSummary.lastMonth)}</span></span>
     </div>`;
 }
 
@@ -37,23 +37,23 @@ export function renderBudgetBar(status: BudgetStatus | null): string {
       ? "budget-badge--over"
       : "budget-badge--ahead";
   const badgeText = isOnTrack
-    ? "● on track"
+    ? "● 正常"
     : isOver
-      ? `▼ ${fmtCost(Math.abs(delta))} over`
-      : `▲ ${fmtCost(Math.abs(delta))} ahead`;
+      ? `▼ 超支 ${fmtCost(Math.abs(delta))}`
+      : `▲ 结余 ${fmtCost(Math.abs(delta))}`;
 
   const remainingText =
     remaining < 0 ? `-${fmtCost(Math.abs(remaining))}` : fmtCost(remaining);
-  const resetText = resetDate.toLocaleDateString("en-US", {
+  const resetText = resetDate.toLocaleDateString("zh-CN", {
     month: "short",
     day: "numeric",
   });
 
   return `
     <div class="stats-bar">
-      <span class="stats-badge"><span class="mode-badge mode-budget">Budget$</span></span>
+      <span class="stats-badge"><span class="mode-badge mode-budget">预算$</span></span>
       <span class="stats-pair"><span class="budget-badge ${badgeClass}">${badgeText}</span></span>
-      <span class="stats-pair"><span class="stats-value">${remainingText} left</span><span class="stats-label"> · ${Math.round(remainingPct)}%</span></span>
-      <span class="stats-pair"><span class="stats-label">Resets </span><span class="stats-value">${resetText}</span></span>
+      <span class="stats-pair"><span class="stats-value">剩余 ${remainingText}</span><span class="stats-label"> · ${Math.round(remainingPct)}%</span></span>
+      <span class="stats-pair"><span class="stats-label">重置于 </span><span class="stats-value">${resetText}</span></span>
     </div>`;
 }

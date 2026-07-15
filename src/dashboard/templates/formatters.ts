@@ -19,7 +19,7 @@ export function esc(s: string): string {
 }
 
 export function fmt(n: number): string {
-  return n.toLocaleString("de-DE");
+  return n.toLocaleString("zh-CN");
 }
 
 export function fmtCost(n: number): string {
@@ -38,13 +38,13 @@ export function renderTokens(
   const cachePercent = totalIn > 0 ? Math.round((cache / totalIn) * 100) : 0;
   const cacheInfo =
     cache > 0
-      ? ` <span class="token-cache">(${cachePercent}% cached)<span class="info-icon" title="Cache-Read-Tokens: Input-Tokens die der Provider aus seinem Prompt-Cache liest statt neu zu verarbeiten. In langen Konversationen bleibt der bisherige Kontext (System-Prompt, vorherige Nachrichten, Tool-Outputs) gecached. Das ist schneller und g\u00FCnstiger (bis zu 90% Rabatt bei Anthropic).">?</span></span>`
+      ? ` <span class="token-cache">(${cachePercent}% 缓存)<span class="info-icon" title="缓存读取 Token:Provider 从其提示词缓存中读取的输入 Token,而非重新处理。在长对话中,历史上下文(系统提示词、之前的消息、工具输出)会被缓存。这样更快也更便宜(Anthropic 最多可享 90% 折扣)。">?</span></span>`
       : "";
 
-  let html = `<span class="token-in">${fmtCompact(totalIn)} in</span>${cacheInfo}`;
-  html += ` <span class="token-sep">/</span> <span class="token-out">${fmtCompact(output)} out</span>`;
+  let html = `<span class="token-in">${fmtCompact(totalIn)} 输入</span>${cacheInfo}`;
+  html += ` <span class="token-sep">/</span> <span class="token-out">${fmtCompact(output)} 输出</span>`;
   if (reasoning > 0) {
-    html += ` <span class="token-sep">/</span> <span class="token-reasoning">${fmtCompact(reasoning)} reasoning</span>`;
+    html += ` <span class="token-sep">/</span> <span class="token-reasoning">${fmtCompact(reasoning)} 推理</span>`;
   }
   return html;
 }
