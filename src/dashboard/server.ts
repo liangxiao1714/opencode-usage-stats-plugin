@@ -12,7 +12,11 @@ export async function isPortInUse(port: number): Promise<boolean> {
   }
 }
 
-export function startServer(port: number, routes: RouteHandler[]): void {
+export function startServer(
+  port: number,
+  routes: RouteHandler[],
+  options?: { silent?: boolean },
+): void {
   Bun.serve({
     port,
     fetch(req) {
@@ -25,5 +29,7 @@ export function startServer(port: number, routes: RouteHandler[]): void {
       return new Response("Not found", { status: 404 });
     },
   });
-  console.log(`Dashboard running at http://localhost:${port}`);
+  if (!options?.silent) {
+    console.log(`Dashboard running at http://localhost:${port}`);
+  }
 }

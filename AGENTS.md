@@ -79,9 +79,29 @@ Data lives at `~/.config/opencode/usage-stats.db` (not in repo). Four tables: `s
 - Run `bun test tests/unit` after changes and before handing off.
 - When relevant UI/server behavior changes, also run Playwright tests.
 
-## Installation quirk
+## Installation
 
-Plugin is registered via symlinks into `~/.config/opencode/plugins/`, not via `opencode.json`. Both `plugin.ts` and `dashboard.ts` must be symlinked separately.
+There are three supported registration methods. The `opencode.json` `plugin` array is the source of truth in all cases.
+
+### 1. npm package (default for end users)
+
+```json
+{ "plugin": ["@sleipi/opencode-usage-stats"] }
+```
+
+### 2. Local source via `file://` URL (recommended for fork development)
+
+Points the plugin loader at a local checkout so source edits take effect on the next opencode restart:
+
+```json
+{ "plugin": ["file:///abs/path/to/opencode-usage-stats-plugin/src/plugin.ts"] }
+```
+
+The plugin entry (`src/plugin.ts`) must `export default { id, server }`. The `id` field is **required** by opencode's runtime plugin validation (since opencode 1.17.x); a module exporting only `server` fails to load with `must export id`.
+
+### 3. Auto-discovered plugins (caveat)
+
+opencode scans `~/.config/opencode/plugins/*.ts` and `.opencode/plugins/*.ts` and injects them into the plugin array. **Do not symlink `dashboard.ts` there** — it is a CLI shim, not a Plugin module (no `default` export), and loading it as a plugin aborts the whole plugin chain. Only `plugin.ts` is a valid plugin entry.
 
 ## Git Workflow
 

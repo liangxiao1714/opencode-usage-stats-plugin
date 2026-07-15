@@ -18,10 +18,16 @@ export interface DashboardDeps {
 
 export function createDashboard(deps: DashboardDeps) {
   return {
-    async start(port: number, dbPath: string): Promise<void> {
+    async start(
+      port: number,
+      dbPath: string,
+      options?: { silent?: boolean },
+    ): Promise<void> {
       const portBusy = await isPortInUse(port);
       if (portBusy) {
-        console.log(`Dashboard already running on port ${port}, skipping.`);
+        if (!options?.silent) {
+          console.log(`Dashboard already running on port ${port}, skipping.`);
+        }
         return;
       }
 
@@ -42,7 +48,7 @@ export function createDashboard(deps: DashboardDeps) {
         createPageRoute(sessionStats, dailyTokens, readRepos),
       ];
 
-      startServer(port, routes);
+      startServer(port, routes, options);
 
       setInterval(() => maintenance.maybeAggregate(), 60_000);
       setInterval(() => maintenance.maybeGC(), 60_000);

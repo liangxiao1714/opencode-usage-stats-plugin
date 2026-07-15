@@ -34,9 +34,11 @@ function createUsageStatsPlugin(deps: UsageStatsPluginDeps): Plugin {
         createWriteRepos: (p) => createSqliteRepos(p),
         gcOldData,
       });
-      dashboard.start(config.dashboardPort, DB_PATH).catch(() => {
-        // Silently ignore dashboard start failures to not break the plugin
-      });
+      dashboard
+        .start(config.dashboardPort, DB_PATH, { silent: true })
+        .catch(() => {
+          // Silently ignore dashboard start failures to not break the plugin
+        });
     }
 
     const context = new SessionContext(ctx.project?.id ?? null);
@@ -59,4 +61,4 @@ export const UsageStatsPlugin: Plugin = createUsageStatsPlugin({
   createRepos: (dbPath) => createSqliteRepos(dbPath),
 });
 
-export default { server: UsageStatsPlugin };
+export default { id: "usage-stats", server: UsageStatsPlugin };

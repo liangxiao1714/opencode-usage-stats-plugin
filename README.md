@@ -31,12 +31,27 @@ Restart OpenCode to load the plugin. The plugin starts tracking immediately.
 
 ### Manual installation (alternative)
 
+#### Local source via `file://` URL (recommended for forks)
+
+Clone and install, then point the plugin loader at the local source via `opencode.json`. Source edits take effect on the next opencode restart:
+
 ```bash
 git clone https://github.com/sleipi/opencode-usage-stats-plugin.git
 cd opencode-usage-stats-plugin
 bun install
+```
+
+```json
+{ "plugin": ["file:///abs/path/to/opencode-usage-stats-plugin/src/plugin.ts"] }
+```
+
+#### Symlink into plugins directory (legacy, may break on opencode 1.17+)
+
+```bash
 ln -s "$(pwd)/src/plugin.ts" ~/.config/opencode/plugins/opencode-usage-stats.ts
 ```
+
+Note: opencode auto-scans `~/.config/opencode/plugins/*.ts`. Symlinking `dashboard.ts` there breaks the plugin chain (it is a CLI shim with no Plugin `default` export). On opencode 1.17+, the plugin module must also `export default { id, server }` — exporting only `server` fails with `must export id`. The `file://` method above avoids both pitfalls.
 
 ## Configuration
 
