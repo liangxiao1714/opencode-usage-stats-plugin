@@ -59,7 +59,7 @@ describe("renderToolUsage", () => {
     expect(html).toContain("anthropic / claude-sonnet");
     expect(html).toContain("Read");
     expect(html).toContain("Write");
-    expect(html).toContain("Tool Usage");
+    expect(html).toContain("工具用量");
   });
 
   test("renders data-group-key for state preservation", () => {

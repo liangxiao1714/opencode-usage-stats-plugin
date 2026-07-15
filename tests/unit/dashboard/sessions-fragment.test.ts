@@ -19,7 +19,7 @@ describe("renderSessionsFragment", () => {
 
   test("renders empty state when no sessions", () => {
     const html = renderSessionsFragment([], summary, costSummary, [], [], []);
-    expect(html).toContain("No sessions recorded yet.");
+    expect(html).toContain("暂无会话记录。");
   });
 
   test("renders two-column layout", () => {
@@ -72,7 +72,7 @@ describe("renderSessionsFragment", () => {
     expect(html).toContain("dir-filter");
     expect(html).toContain("/proj/a");
     expect(html).toContain("/proj/b");
-    expect(html).toContain("All directories");
+    expect(html).toContain("全部目录");
   });
 
   test("marks selected directory in dropdown", () => {
@@ -103,7 +103,7 @@ describe("renderSessionsFragment", () => {
       [{ date: today, total: 1.5 }],
       [],
     );
-    expect(html).toContain("Daily Cost (last 60 days)");
+    expect(html).toContain("每日费用(近 60 天)");
   });
 
   test("renders daily model cost chart", () => {
@@ -120,6 +120,6 @@ describe("renderSessionsFragment", () => {
       [],
       [{ date: today, model: "test-model", total: 0.1 }],
     );
-    expect(html).toContain("Daily Cost by Model (last 60 days)");
+    expect(html).toContain("各模型每日费用");
   });
 });

@@ -17,10 +17,10 @@ describe("dashboard utility rendering", () => {
 
   test("renderTokens includes cache and reasoning when present", () => {
     const html = renderTokens(1000, 500, 250, 100);
-    expect(html.includes("1.5k in")).toBe(true);
-    expect(html.includes("33% cached")).toBe(true);
-    expect(html.includes("250 out")).toBe(true);
-    expect(html.includes("100 reasoning")).toBe(true);
+    expect(html.includes("1.5k 输入")).toBe(true);
+    expect(html.includes("33% 缓存")).toBe(true);
+    expect(html.includes("250 输出")).toBe(true);
+    expect(html.includes("100 推理")).toBe(true);
   });
 
   test("renderTokens omits reasoning segment when zero", () => {

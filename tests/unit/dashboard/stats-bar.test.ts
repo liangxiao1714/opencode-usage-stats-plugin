@@ -29,20 +29,20 @@ describe("renderBudgetBar", () => {
     const html = renderBudgetBar(makeStatus({ delta: -10, expected: 60 }));
     expect(html).toContain("budget-badge--ahead");
     expect(html).toContain("▲");
-    expect(html).toContain("ahead");
+    expect(html).toContain("结余");
   });
 
   test("shows over badge when delta positive beyond threshold", () => {
     const html = renderBudgetBar(makeStatus({ delta: 20, expected: 60 }));
     expect(html).toContain("budget-badge--over");
     expect(html).toContain("▼");
-    expect(html).toContain("over");
+    expect(html).toContain("超支");
   });
 
   test("shows on-track badge when delta within 2% of expected", () => {
     const html = renderBudgetBar(makeStatus({ delta: 0.5, expected: 60 }));
     expect(html).toContain("budget-badge--on-track");
-    expect(html).toContain("on track");
+    expect(html).toContain("正常");
   });
 
   test("shows remaining and reset date", () => {
@@ -54,13 +54,13 @@ describe("renderBudgetBar", () => {
       }),
     );
     expect(html).toContain("50%");
-    expect(html).toContain("Aug");
+    expect(html).toContain("8月");
     expect(html).toContain("1");
   });
 
   test("shows Budget$ label", () => {
     const html = renderBudgetBar(makeStatus());
-    expect(html).toContain("Budget$");
+    expect(html).toContain("预算$");
   });
 });
 
@@ -76,7 +76,7 @@ describe("renderStatsBar", () => {
     expect(html).toContain("10k");
     expect(html).toContain("50k");
     expect(html).toContain("120k");
-    expect(html).toContain("Overall");
+    expect(html).toContain("总计");
   });
 
   test("renders zero values", () => {
@@ -92,7 +92,7 @@ describe("renderStatsBar", () => {
       { today: 0, thisWeek: 0, thisMonth: 0, lastMonth: 0 },
       { today: 5.54, thisWeek: 23.1, thisMonth: 67.8, lastMonth: 52.3 },
     );
-    expect(html).toContain("Overall$");
+    expect(html).toContain("总计$");
     expect(html).toContain("$5.54");
     expect(html).toContain("$23.10");
     expect(html).toContain("$67.80");

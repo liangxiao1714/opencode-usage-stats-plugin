@@ -14,7 +14,7 @@ describe("renderHTML", () => {
 
   test("includes page title", () => {
     const html = renderHTML([], summary, costSummary, [], [], []);
-    expect(html).toContain("<title>OpenCode Usage Stats</title>");
+    expect(html).toContain("<title>OpenCode 用量统计</title>");
   });
 
   test("includes CSS styles", () => {
@@ -31,7 +31,7 @@ describe("renderHTML", () => {
 
   test("includes auto-refresh badge", () => {
     const html = renderHTML([], summary, costSummary, [], [], []);
-    expect(html).toContain("auto-refresh 5s");
+    expect(html).toContain("每 5 秒自动刷新");
     expect(html).toContain("refresh-dot");
   });
 
@@ -44,12 +44,12 @@ describe("renderHTML", () => {
   test("includes day toggle buttons with German labels", () => {
     const html = renderHTML([], summary, costSummary, [], [], []);
     expect(html).toContain("day-toggle");
-    expect(html).toContain(">Mo<");
-    expect(html).toContain(">Di<");
-    expect(html).toContain(">Mi<");
-    expect(html).toContain(">Do<");
-    expect(html).toContain(">Fr<");
-    expect(html).toContain(">Sa<");
-    expect(html).toContain(">So<");
+    expect(html).toContain(">一<");
+    expect(html).toContain(">二<");
+    expect(html).toContain(">三<");
+    expect(html).toContain(">四<");
+    expect(html).toContain(">五<");
+    expect(html).toContain(">六<");
+    expect(html).toContain(">日<");
   });
 });

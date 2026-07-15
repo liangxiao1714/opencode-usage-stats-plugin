@@ -70,10 +70,10 @@ describe("formatters", () => {
   describe("renderTokens", () => {
     test("includes cache and reasoning when present", () => {
       const html = renderTokens(1000, 500, 250, 100);
-      expect(html).toContain("1.5k in");
-      expect(html).toContain("33% cached");
-      expect(html).toContain("250 out");
-      expect(html).toContain("100 reasoning");
+      expect(html).toContain("1.5k 输入");
+      expect(html).toContain("33% 缓存");
+      expect(html).toContain("250 输出");
+      expect(html).toContain("100 推理");
     });
 
     test("omits reasoning segment when zero", () => {
@@ -88,8 +88,8 @@ describe("formatters", () => {
 
     test("handles all zeros", () => {
       const html = renderTokens(0, 0, 0, 0);
-      expect(html).toContain("0 in");
-      expect(html).toContain("0 out");
+      expect(html).toContain("0 输入");
+      expect(html).toContain("0 输出");
     });
   });
 });

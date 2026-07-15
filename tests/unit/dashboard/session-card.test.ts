@@ -100,7 +100,7 @@ describe("renderSessionCard", () => {
       }),
     );
     expect(html).toContain("Build");
-    expect(html).toContain("5 msgs");
+    expect(html).toContain("5 条");
     expect(html).toContain("$0.0123");
     expect(html).toContain("anthropic / claude-sonnet");
   });

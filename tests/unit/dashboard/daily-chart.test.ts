@@ -13,9 +13,9 @@ describe("renderDailyChart", () => {
 
   test("renders title and legend", () => {
     const html = renderDailyChart([]);
-    expect(html).toContain("Daily Token Usage (last 60 days)");
-    expect(html).toContain("Daily tokens");
-    expect(html).toContain("5-day avg");
+    expect(html).toContain("每日 Token 用量(近 60 天)");
+    expect(html).toContain("每日 Token");
+    expect(html).toContain("5 日均值");
   });
 
   test("renders bars for provided data", () => {
@@ -45,9 +45,9 @@ describe("renderDailyCostChart", () => {
 
   test("renders title and legend", () => {
     const html = renderDailyCostChart([]);
-    expect(html).toContain("Daily Cost (last 60 days)");
-    expect(html).toContain("Daily cost");
-    expect(html).toContain("5-day avg");
+    expect(html).toContain("每日费用(近 60 天)");
+    expect(html).toContain("每日费用");
+    expect(html).toContain("5 日均值");
   });
 
   test("renders cost label using fmtCost", () => {

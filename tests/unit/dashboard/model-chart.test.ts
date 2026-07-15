@@ -8,7 +8,7 @@ import {
 describe("renderDailyModelChart", () => {
   test("renders title", () => {
     const html = renderDailyModelChart([]);
-    expect(html).toContain("Daily Token Usage by Model");
+    expect(html).toContain("各模型每日 Token 用量");
   });
 
   test("renders stacked segments for models", () => {
@@ -43,7 +43,7 @@ describe("renderDailyModelChart", () => {
 describe("renderDailyModelCostChart", () => {
   test("renders title", () => {
     const html = renderDailyModelCostChart([]);
-    expect(html).toContain("Daily Cost by Model (last 60 days)");
+    expect(html).toContain("各模型每日费用");
   });
 
   test("renders stacked segments for models", () => {
